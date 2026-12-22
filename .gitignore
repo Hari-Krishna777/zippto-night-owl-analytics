@@ -1,0 +1,39 @@
+# Raw and processed datasets (never commit raw/private data)
+data/raw_data/
+data/raw/
+data/processed/
+*.csv
+*.parquet
+*.xlsx
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Secrets & local environment configs
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+config.local.*
+
+# Power BI temporary files (keep .pbix deliverable trackable)
+powerbi/*.pbix.tmp
+powerbi/~$*
+
+# Logs & OS metadata
+*.log
+.DS_Store
+Thumbs.db
