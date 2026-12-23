@@ -1,0 +1,42 @@
+[
+  {
+    "joined_table": "customers_clean",
+    "join_type": "LEFT (many-to-one)",
+    "join_key": "customer_id = customer_id",
+    "rows_before": 335647,
+    "rows_after": 335647,
+    "unmatched_rows": 0
+  },
+  {
+    "joined_table": "stores_clean",
+    "join_type": "LEFT (many-to-one)",
+    "join_key": "store_id = store_id",
+    "rows_before": 335647,
+    "rows_after": 335647,
+    "unmatched_rows": 0
+  },
+  {
+    "joined_table": "riders_clean",
+    "join_type": "LEFT (many-to-one)",
+    "join_key": "rider_id = rider_id",
+    "rows_before": 335647,
+    "rows_after": 335647,
+    "unmatched_rows": 0
+  },
+  {
+    "joined_table": "experiment_assignment_clean",
+    "join_type": "LEFT (many-to-one)",
+    "join_key": "customer_id = customer_id",
+    "rows_before": 335647,
+    "rows_after": 335647,
+    "unmatched_rows": 0
+  },
+  {
+    "joined_table": "cost_rider_by_hour_clean",
+    "join_type": "LEFT (many-to-one)",
+    "join_key": "order_hour = hour",
+    "rows_before": 335647,
+    "rows_after": 335647,
+    "unmatched_rows": 0
+  }
+]
