@@ -84,3 +84,29 @@ Transactional order events across the 16-week analysis window (starting 3 August
 | `packaging_cost_per_order` | `7.0` | Packaging cost of ₹7.00 per order. |
 | `night_store_cost_per_store_per_night_inr` | `2300.0` | Fixed operating cost of ₹2,300.00 per `night_enabled` store per night (00:00–04:00 IST) since launch, allocated across that store-night's orders (including zero-order nights in total cost). |
 | `notes` | Text | Formula guidance: `Net revenue = 22% of (GMV - discount) + delivery fee`. |
+
+
+---
+
+## 8. Engineered Analytical Tables & Features (Day 2)
+
+### `orders_features.csv` (335,647 rows × 46 columns)
+Includes all cleaned `orders` columns plus:
+- **Joined Dimension Attributes:** `customer_city`, `signup_date`, `store_city`, `night_enabled`, `rider_city`, `experiment_group`, `assigned_at`, `rider_cost_per_order`.
+- **Temporal Features:** `created_at_ist`, `order_date`, `order_hour`, `day_of_week`, `month`, `is_weekend`, `is_night`, `is_since_launch`, `order_week`, `time_of_day_category`.
+- **Financial & Operational Features:** `net_goods_value`, `net_revenue`, `packaging_cost`, `rider_cost`, `delivery_duration`, `delivery_delay_minutes`, `is_on_time`, `delivery_performance_category`, `order_status_category`.
+- **Customer Features:** `customer_tenure_days`, `customer_delivered_order_count`, `is_repeat_customer`, `customer_activity_category`.
+
+### `store_night_calendar.csv` (912 rows × 14 columns)
+Composite PK: `(store_id, night_date)`. Covers all 16 `night_enabled` stores across 57 nights (`2026-09-28` to `2026-11-23`), including 16 zero-order nights.
+
+| Column | Dtype | Definition |
+|---|---|---|
+| `store_id`, `city`, `night_enabled` | `str`, `str`, `bool` | Night-enabled store metadata. |
+| `night_date` | `date` | Operating night date (`YYYY-MM-DD`). |
+| `night_delivered_orders` | `int` | Delivered night orders (`0` on zero-order nights). |
+| `night_gmv`, `night_discount`, `night_delivery_fee` | `float` | Aggregated night order financials (`0.0` on zero-order nights). |
+| `night_net_revenue`, `night_rider_cost`, `night_packaging_cost` | `float` | Aggregated night revenue and variable costs (`0.0` on zero-order nights). |
+| `night_store_cost` | `float` | Fixed ₹2,300.00 per night-enabled store per night. |
+| `is_zero_order_night` | `bool` | `True` when `night_delivered_orders == 0`. |
+| `night_contribution_profit` | `float` | `night_net_revenue - night_rider_cost - night_packaging_cost - night_store_cost`. |

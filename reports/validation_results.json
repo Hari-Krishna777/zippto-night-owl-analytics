@@ -1,0 +1,96 @@
+{
+  "all_passed": true,
+  "total_checks": 18,
+  "checks": [
+    {
+      "check": "orders_pk_unique",
+      "passed": true,
+      "detail": "rows=335647"
+    },
+    {
+      "check": "customers_pk_unique",
+      "passed": true,
+      "detail": "rows=42000"
+    },
+    {
+      "check": "stores_pk_unique",
+      "passed": true,
+      "detail": "rows=28"
+    },
+    {
+      "check": "riders_pk_unique",
+      "passed": true,
+      "detail": "rows=240"
+    },
+    {
+      "check": "calendar_pk_unique",
+      "passed": true,
+      "detail": "rows=912"
+    },
+    {
+      "check": "orders_required_non_null",
+      "passed": true,
+      "detail": "nulls={}"
+    },
+    {
+      "check": "orders_valid_ist_timestamps",
+      "passed": true,
+      "detail": "0 NaT timestamps"
+    },
+    {
+      "check": "night_classification_exact",
+      "passed": true,
+      "detail": "is_night matches hours {0,1,2,3} IST"
+    },
+    {
+      "check": "no_test_orders_remaining",
+      "passed": true,
+      "detail": "0 test orders"
+    },
+    {
+      "check": "delivered_positive_gmv",
+      "passed": true,
+      "detail": "All DELIVERED gmv > 0"
+    },
+    {
+      "check": "non_negative_discount_fee_cost",
+      "passed": true,
+      "detail": "All >= 0"
+    },
+    {
+      "check": "fk_orders_customers",
+      "passed": true,
+      "detail": "100% customer FK valid"
+    },
+    {
+      "check": "fk_orders_stores",
+      "passed": true,
+      "detail": "100% store FK valid"
+    },
+    {
+      "check": "fk_orders_riders",
+      "passed": true,
+      "detail": "100% rider FK valid"
+    },
+    {
+      "check": "fk_orders_experiment",
+      "passed": true,
+      "detail": "100% experiment FK valid"
+    },
+    {
+      "check": "calendar_complete_grid",
+      "passed": true,
+      "detail": "912 == 16 x 57"
+    },
+    {
+      "check": "calendar_reconciles_night_orders",
+      "passed": true,
+      "detail": "orders_features=29343 vs calendar=29343"
+    },
+    {
+      "check": "no_orders_on_non_night_stores",
+      "passed": true,
+      "detail": "count=0"
+    }
+  ]
+}

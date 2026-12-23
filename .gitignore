@@ -2,6 +2,7 @@
 data/raw_data/
 data/raw/
 data/processed/
+data/analytical/
 *.csv
 *.parquet
 *.xlsx
