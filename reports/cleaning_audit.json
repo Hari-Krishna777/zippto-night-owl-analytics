@@ -1,0 +1,81 @@
+[
+  {
+    "dataset": "customers",
+    "raw_rows": 42000,
+    "final_rows": 42000,
+    "exact_duplicates_removed": 0,
+    "nulls_remaining": 0,
+    "transformations": [
+      "Standardized city names",
+      "Parsed signup_date to datetime64[ns]",
+      "Validated customer_id uniqueness"
+    ]
+  },
+  {
+    "dataset": "stores",
+    "raw_rows": 28,
+    "final_rows": 28,
+    "exact_duplicates_removed": 0,
+    "nulls_remaining": 0,
+    "transformations": [
+      "Standardized city names",
+      "Cast night_enabled to bool"
+    ]
+  },
+  {
+    "dataset": "riders",
+    "raw_rows": 240,
+    "final_rows": 240,
+    "exact_duplicates_removed": 0,
+    "nulls_remaining": 0,
+    "transformations": [
+      "Standardized city names",
+      "Validated rider_id uniqueness"
+    ]
+  },
+  {
+    "dataset": "cost_rider_by_hour",
+    "raw_rows": 24,
+    "final_rows": 24,
+    "exact_duplicates_removed": 0,
+    "nulls_remaining": 0,
+    "transformations": [
+      "Validated hours 0-23 and non-negative rider costs"
+    ]
+  },
+  {
+    "dataset": "experiment_assignment",
+    "raw_rows": 42000,
+    "final_rows": 42000,
+    "exact_duplicates_removed": 0,
+    "nulls_remaining": 0,
+    "transformations": [
+      "Normalized experiment_group casing",
+      "Parsed assigned_at to datetime64[ns]"
+    ]
+  },
+  {
+    "dataset": "orders",
+    "raw_rows": 340249,
+    "raw_utc_timestamp_rows": 102224,
+    "exact_duplicates_removed": 2155,
+    "cross_system_duplicates_removed": 1547,
+    "total_duplicates_removed": 3702,
+    "test_orders_removed": 900,
+    "final_rows": 335647,
+    "status_breakdown": {
+      "DELIVERED": 316981,
+      "REFUNDED": 10005,
+      "CANCELLED": 8661
+    },
+    "promo_code_nulls_filled": 277075,
+    "delivered_minutes_nulls_expected_non_delivered": 18666,
+    "transformations": [
+      "Converted mixed UTC/IST created_at timestamps to Asia/Kolkata (IST)",
+      "Standardized 13 raw city spellings to 4 canonical cities",
+      "Removed exact duplicates and cross-system order_id duplicates",
+      "Excluded is_test=True and C_TEST_QA rows",
+      "Filled missing promo_code with 'NONE'"
+    ]
+  }
+]
