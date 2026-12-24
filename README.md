@@ -51,6 +51,6 @@ pip install -r requirements.txt
 - [x] **Day 1 — Module 1:** Project Initialization
 - [x] **Day 1 — Modules 2–5:** Dataset Inventory, EDA, Business Understanding & KPI Dictionary
 - [x] **Day 2:** Data Cleaning, Integration, Feature Engineering & Store-Night Calendar
-- [ ] **Day 3:** PostgreSQL Schema & 12 Analytical SQL Queries
+- [x] **Day 3:** PostgreSQL Schema & 12 Analytical SQL Queries
 - [ ] **Day 4:** Unit Economics, Experiment Evaluation & Scenario Analysis
 - [ ] **Day 5:** Power BI Dashboard & Final CFO Report
