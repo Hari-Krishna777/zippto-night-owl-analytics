@@ -62,8 +62,8 @@ CREATE TABLE orders (
     is_since_launch                BOOLEAN       NOT NULL,
     order_week                     SMALLINT      NOT NULL,
     time_of_day_category           VARCHAR(30)   NOT NULL,
-    net_goods_value                NUMERIC(12,2) NOT NULL,
-    net_revenue                    NUMERIC(12,2) NOT NULL,
+    net_goods_value                NUMERIC(14,4) NOT NULL,
+    net_revenue                    NUMERIC(14,4) NOT NULL,
     packaging_cost                 NUMERIC(10,2) NOT NULL CHECK (packaging_cost >= 0),
     rider_cost                     NUMERIC(10,2) NOT NULL CHECK (rider_cost >= 0),
     delivery_duration              NUMERIC(6,2),
@@ -86,12 +86,12 @@ CREATE TABLE store_night_calendar (
     night_gmv                 NUMERIC(12,2) NOT NULL,
     night_discount            NUMERIC(12,2) NOT NULL,
     night_delivery_fee        NUMERIC(12,2) NOT NULL,
-    night_net_revenue         NUMERIC(12,2) NOT NULL,
+    night_net_revenue         NUMERIC(14,4) NOT NULL,
     night_rider_cost          NUMERIC(12,2) NOT NULL,
     night_packaging_cost      NUMERIC(12,2) NOT NULL,
     night_store_cost          NUMERIC(10,2) NOT NULL CHECK (night_store_cost >= 0),
     is_zero_order_night       BOOLEAN       NOT NULL,
-    night_contribution_profit NUMERIC(12,2) NOT NULL,
+    night_contribution_profit NUMERIC(14,4) NOT NULL,
     PRIMARY KEY (store_id, night_date)
 );
 
